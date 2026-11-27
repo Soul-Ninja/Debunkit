@@ -8,7 +8,7 @@ from email.message import EmailMessage
 from datetime import datetime, timedelta, timezone
 from urllib.parse import urlparse
 
-from flask import Flask, request, jsonify, render_template, redirect, session, g, url_for
+from flask import Flask, request, jsonify, render_template, redirect, session, g, url_for, Response
 from werkzeug.middleware.proxy_fix import ProxyFix
 from flask_cors import CORS
 from flask_limiter import Limiter
@@ -173,6 +173,18 @@ def unauthorized():
 @app.route("/Static/<path:filename>")
 def static_case_insensitive_redirect(filename):
     return redirect(url_for("static", filename=filename), code=301)
+
+@app.route("/robots.txt")
+def robots_txt():
+    content = (
+        "User-agent: *\n"
+        "Allow: /\n"
+        "Disallow: /api/\n"
+        "Disallow: /dashboard\n"
+        "Disallow: /profile\n"
+        "Disallow: /settings\n"
+    )
+    return Response(content, mimetype="text/plain")
 
 @app.route("/")
 @app.route("/api/index")

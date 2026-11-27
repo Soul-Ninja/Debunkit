@@ -14,7 +14,7 @@ AI-assisted misinformation detection with live web evidence, transparent verdict
 [![Python](https://img.shields.io/badge/Python-3.12-1B1B1B?style=for-the-badge&logo=python&logoColor=E4E0D3)](https://python.org)
 [![Flask](https://img.shields.io/badge/Flask-3.x-1B1B1B?style=for-the-badge&logo=flask&logoColor=E4E0D3)](https://flask.palletsprojects.com)
 [![Cohere](https://img.shields.io/badge/Cohere-command--r-1B1B1B?style=for-the-badge)](https://cohere.com)
-[![Tests](https://img.shields.io/badge/tests-86_passing-4EA874?style=for-the-badge)](tests)
+[![Tests](https://img.shields.io/badge/tests-87_passing-4EA874?style=for-the-badge)](tests)
 [![License](https://img.shields.io/badge/License-MIT-A88B4A?style=for-the-badge)](LICENSE)
 
 <br>

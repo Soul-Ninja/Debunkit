@@ -73,6 +73,14 @@ class TestHealthAndPages:
         res_a = client.get("/analytics")
         assert res_a.status_code == 200
 
+    def test_robots_txt(self, client):
+        res = client.get("/robots.txt")
+        assert res.status_code == 200
+        assert res.mimetype == "text/plain"
+        assert b"User-agent: *" in res.data
+        assert b"Disallow: /api/" in res.data
+        assert b"Disallow: /dashboard" in res.data
+
     def test_content_security_policy_header(self, client):
         response = client.get("/")
         assert response.status_code == 200
